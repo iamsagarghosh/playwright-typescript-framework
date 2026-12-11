@@ -1,0 +1,17 @@
+.git
+.github
+.azuredevops
+.jenkins
+.vscode
+node_modules
+.playwright-browsers
+playwright-report
+playwright/.cache
+test-results
+coverage
+dist
+.npm-cache
+.env
+.env.*
+!.env.example
+*.log
