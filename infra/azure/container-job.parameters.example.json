@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "centralindia"
+    },
+    "storageAccountName": {
+      "value": "pwaqa20261201ab"
+    },
+    "image": {
+      "value": "ghcr.io/iamsagarghosh/playwright-typescript-framework:sha-<merge-commit-sha>"
+    },
+    "reportReaderPrincipalId": {
+      "value": "replace-with-your-entra-object-id"
+    },
+    "cleanupBy": {
+      "value": "replace-with-approved-cleanup-date"
+    }
+  }
+}

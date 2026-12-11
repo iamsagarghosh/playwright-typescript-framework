@@ -189,3 +189,7 @@ the framework. After successful validation on `main`, the workflow builds and pu
 the image but do not publish it. Docker is not required on the local Windows machine. The first
 published package may need its visibility set in GitHub Packages before it can be pulled without
 authentication.
+
+The planned Azure execution path uses a manually triggered Azure Container Apps Job and private
+Blob Storage for reports. See [Azure Container Apps Job setup](docs/azure-container-job.md). Azure
+deployment remains gated on verifying current credit eligibility, expiry, and total regional cost.
