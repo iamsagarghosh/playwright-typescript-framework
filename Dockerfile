@@ -15,9 +15,11 @@ RUN npm ci \
     && npm cache clean --force
 
 COPY playwright.config.ts tsconfig.json ./
-COPY scripts/playwright-cli.cjs ./scripts/playwright-cli.cjs
+COPY scripts/playwright-cli.cjs scripts/run-container-tests.sh scripts/upload-azure-report.cjs ./scripts/
 COPY src ./src
 COPY tests ./tests
 COPY test-data ./test-data
 
-CMD ["npm", "run", "test:smoke", "--", "--project=Chromium", "--workers=1"]
+RUN chmod +x /app/scripts/run-container-tests.sh
+
+ENTRYPOINT ["/app/scripts/run-container-tests.sh"]
