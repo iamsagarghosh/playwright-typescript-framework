@@ -13,7 +13,7 @@ appropriate authorization and an approved test environment.
 ## Setup
 
 ```powershell
-npm install
+npm ci
 Copy-Item .env.example .env
 npm run browsers:install
 ```
