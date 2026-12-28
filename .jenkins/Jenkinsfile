@@ -2,6 +2,12 @@ pipeline {
   agent any
 
   options {
+    buildDiscarder(logRotator(
+      daysToKeepStr: '30',
+      numToKeepStr: '20',
+      artifactDaysToKeepStr: '14',
+      artifactNumToKeepStr: '10'
+    ))
     timestamps()
     disableConcurrentBuilds()
   }

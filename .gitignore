@@ -1,5 +1,7 @@
 node_modules/
 .npm-cache/
+.azure-cli-validation/
+infra/azure/container-job.parameters.json
 .playwright-browsers/
 dist/
 test-results/

@@ -13,7 +13,7 @@ appropriate authorization and an approved test environment.
 ## Setup
 
 ```powershell
-npm install
+npm ci
 Copy-Item .env.example .env
 npm run browsers:install
 ```
@@ -178,3 +178,18 @@ adding them to Git does not run or configure Azure DevOps.
 Workflow actions are pinned to full commit SHAs. Dependabot checks the npm lockfile and GitHub
 Actions references weekly and opens update pull requests. CI installs npm packages with `npm ci`,
 which honors the committed `package-lock.json` instead of resolving new versions during a run.
+
+### Containerized Chromium validation
+
+`.github/workflows/playwright-container.yml` builds the `Dockerfile` on a GitHub-hosted Linux runner
+and runs the Chromium smoke suite in a Node.js 24 container. The container installs Chromium using
+the Playwright version resolved by `package-lock.json`, keeping the browser version aligned with
+the framework. After successful validation on `main`, the workflow builds and publishes the image to GitHub Container Registry
+(`ghcr.io`) with an immutable commit tag and a moving `main` tag. Pull requests build and validate
+the image but do not publish it. Docker is not required on the local Windows machine. The first
+published package may need its visibility set in GitHub Packages before it can be pulled without
+authentication.
+
+The planned Azure execution path uses a manually triggered Azure Container Apps Job and private
+Blob Storage for reports. See [Azure Container Apps Job setup](docs/azure-container-job.md). Azure
+deployment remains gated on verifying current credit eligibility, expiry, and total regional cost.
